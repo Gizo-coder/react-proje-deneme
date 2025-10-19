@@ -1,11 +1,93 @@
-.dashboardContainer{
+.dashboardContainer {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background-color: #121212;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
 }
 
-.mainContent{
+/* Header zaten sabit, burada sadece üst boşluk bırakıyoruz */
+.mainContent {
+    display: flex;
+    flex: 1;
+    margin-top: 60px;
+    /* Header yüksekliği */
 }
 
-.sidebar{
+/* Sol menü sabit */
+.sidebar {
+    position: fixed;
+    top: 60px;
+    /* Header yüksekliği */
+    left: 0;
+    width: 200px;
+    height: calc(100vh - 60px);
+    background: linear-gradient(180deg, #1f1f1f, #2c2c2c);
+    padding: 24px 16px;
+    box-shadow: 2px 0 4px rgba(0, 0, 0, 0.4);
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
 }
 
-.content{
+/* İçerik alanı sidebar'a göre hizalanır */
+.content {
+    margin-left: 200px;
+    /* Sidebar genişliği */
+    padding: 24px;
+    flex: 1;
+    overflow-y: auto;
+}
+
+@media (max-width: 768px) {
+    .mainContent {
+        flex-direction: column;
+        margin-top: 56px;
+        /* Header yüksekliği */
+    }
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 16px;
+        box-shadow: none;
+    }
+
+    .content {
+        margin-left: 0;
+        padding: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .dashboardContainer {
+        padding-top: 56px;
+        /* Header yüksekliği */
+        padding-bottom: 56px;
+        /* Navigation yüksekliği */
+        background-color: #121212;
+        min-height: 100vh;
+        overflow-x: hidden;
+    }
+
+    .mainContent {
+        flex-direction: column;
+        padding: 16px;
+    }
+
+    .sidebar {
+        display: none;
+        /* Mobilde gizleniyor */
+    }
+
+    .content {
+        width: 100%;
+        padding: 0;
+        overflow-y: auto;
+    }
 }
