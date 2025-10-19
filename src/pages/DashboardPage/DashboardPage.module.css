@@ -7,19 +7,15 @@
     font-family: 'Inter', sans-serif;
 }
 
-/* Header zaten sabit, burada sadece üst boşluk bırakıyoruz */
 .mainContent {
     display: flex;
     flex: 1;
     margin-top: 60px;
-    /* Header yüksekliği */
 }
 
-/* Sol menü sabit */
 .sidebar {
     position: fixed;
     top: 60px;
-    /* Header yüksekliği */
     left: 0;
     width: 200px;
     height: calc(100vh - 60px);
@@ -32,10 +28,8 @@
     gap: 24px;
 }
 
-/* İçerik alanı sidebar'a göre hizalanır */
 .content {
     margin-left: 200px;
-    /* Sidebar genişliği */
     padding: 24px;
     flex: 1;
     overflow-y: auto;
@@ -45,7 +39,6 @@
     .mainContent {
         flex-direction: column;
         margin-top: 56px;
-        /* Header yüksekliği */
     }
 
     .sidebar {
@@ -67,9 +60,7 @@
 @media (max-width: 480px) {
     .dashboardContainer {
         padding-top: 56px;
-        /* Header yüksekliği */
         padding-bottom: 56px;
-        /* Navigation yüksekliği */
         background-color: #121212;
         min-height: 100vh;
         overflow-x: hidden;
@@ -82,7 +73,6 @@
 
     .sidebar {
         display: none;
-        /* Mobilde gizleniyor */
     }
 
     .content {
